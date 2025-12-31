@@ -1,32 +1,22 @@
 # E-MART Microservices E-Commerce Platform
 
-[![Build Status](https://img.shields.io/badge/build-passing-brightgreen)](https://github.com/AppliedSkills/Emartapp)
 [![Docker](https://img.shields.io/badge/Docker-Containerized-blue)](https://docker.com)
-[![Kubernetes](https://img.shields.io/badge/Kubernetes-Ready-326CE5)](https://kubernetes.io)
-[![License](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
+[![Angular](https://img.shields.io/badge/Angular-12+-red)](https://angular.io)
+[![Node.js](https://img.shields.io/badge/Node.js-Express-green)](https://nodejs.org)
+[![Spring Boot](https://img.shields.io/badge/Spring_Boot-2.3.1-brightgreen)](https://spring.io/projects/spring-boot)
+[![MongoDB](https://img.shields.io/badge/MongoDB-4.x-green)](https://www.mongodb.com)
+[![MySQL](https://img.shields.io/badge/MySQL-8.0-blue)](https://www.mysql.com)
 
 ## 🚀 Project Overview
 
-E-MART is a comprehensive, cloud-native microservices-based e-commerce platform designed with modern DevOps practices and enterprise-grade architecture. This project demonstrates advanced containerization, orchestration, and CI/CD implementation across a distributed system architecture.
-
-### 🎯 DevOps Engineering Highlights
-
-- **Microservices Architecture**: Decomposed monolithic application into 6 independent services
-- **Container Orchestration**: Full Docker containerization with multi-stage builds
-- **Infrastructure as Code**: Kubernetes deployment with Helm charts
-- **CI/CD Pipeline**: Automated Jenkins pipeline with testing and deployment stages  
-- **Service Mesh**: Nginx-based API gateway and load balancing
-- **Database Management**: Multi-database architecture (MongoDB + MySQL)
-- **Security**: JWT-based authentication and secure container practices
-
----
+E-MART is a full-stack microservices-based e-commerce platform that demonstrates modern software architecture and containerization practices. The application provides a complete online shopping experience with user authentication, product catalog, shopping cart, and order management functionality.
 
 ## 🏗️ System Architecture
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
-│                        Load Balancer (Nginx)                    │
-│                             Port 80                             │
+│                         Nginx Load Balancer                     │
+│                            Port 80                              │
 └─────────────────────────┬───────────────────────────────────────┘
                           │
           ┌───────────────┼───────────────┐
@@ -45,47 +35,45 @@ E-MART is a comprehensive, cloud-native microservices-based e-commerce platform 
                     └─────────┘    └─────────────┘
 ```
 
----
-
 ## 🛠️ Technology Stack
 
 ### **Frontend**
 - **Angular 12+** - Modern TypeScript-based SPA framework
-- **Bootstrap 5** - Responsive UI components
-- **Nginx** - Static file serving and reverse proxy
+- **Bootstrap** - Responsive UI components
+- **TypeScript** - Type-safe JavaScript
+- **RxJS** - Reactive programming for HTTP requests
 
 ### **Backend Services**  
-- **Node.js** - RESTful API service for user management & product catalog
-- **Java Spring Boot** - Microservice for books/orders management  
-- **Express.js** - Lightweight web application framework
+- **Node.js + Express.js** - RESTful API service for user management & product catalog
+- **Java Spring Boot 2.3.1** - Microservice for books management  
+- **JWT Authentication** - Secure token-based authentication
+- **bcrypt** - Password hashing and security
 
 ### **Databases**
-- **MongoDB 4.x** - Document store for user profiles and products
-- **MySQL 8.0** - Relational database for orders and books inventory
+- **MongoDB 4.x** - Document store for users, products, and orders
+- **MySQL 8.0** - Relational database for books inventory
 
-### **DevOps & Infrastructure**
-- **Docker & Docker Compose** - Containerization and local orchestration
-- **Kubernetes** - Production container orchestration  
-- **Helm Charts** - Kubernetes package management
+### **Infrastructure & DevOps**
+- **Docker & Docker Compose** - Containerization and orchestration
+- **Nginx** - Load balancer and reverse proxy
 - **Jenkins** - CI/CD pipeline automation
-- **Git** - Version control and branching strategies
+- **Kubernetes Helm Charts** - Container orchestration templates
 
-### **Security & Authentication**
-- **JWT (JSON Web Tokens)** - Stateless authentication
-- **bcrypt** - Password hashing and security
-- **Express Rate Limiting** - API protection
+### **Development Tools**
+- **Git** - Version control
+- **Maven** - Java dependency management  
+- **npm** - Node.js package management
 
 ---
 
-## 📦 Microservices Breakdown
+## 📦 Service Architecture
 
 | Service | Technology | Port | Responsibility | Database |
 |---------|------------|------|----------------|----------|
-| **Frontend** | Angular + Nginx | 4200 | User Interface, SPA | - |
-| **User API** | Node.js + Express | 5000 | Authentication, User Management | MongoDB |  
-| **Products API** | Node.js + Express | 5000 | Product Catalog, Cart Management | MongoDB |
-| **Books API** | Java Spring Boot | 9000 | Books Inventory, Orders | MySQL |
-| **API Gateway** | Nginx | 80 | Load Balancing, Routing | - |
+| **Frontend** | Angular 12 + Nginx | 4200 | User Interface, SPA | - |
+| **User API** | Node.js + Express | 5000 | Authentication, User Management, Products | MongoDB |  
+| **Books API** | Java Spring Boot | 9000 | Books Inventory Management | MySQL |
+| **Load Balancer** | Nginx | 80 | Traffic Distribution, Routing | - |
 | **Databases** | MongoDB + MySQL | 27017, 3306 | Data Persistence | - |
 
 ---
@@ -95,14 +83,14 @@ E-MART is a comprehensive, cloud-native microservices-based e-commerce platform 
 ### Prerequisites
 - Docker Engine 20.10+
 - Docker Compose 2.0+
+- Node.js 14+ (for local development)
+- Java 8+ (for local development)
 - Git 2.30+
-- 4GB+ RAM available
 
 ### 1️⃣ Clone Repository
 ```bash
-git clone https://github.com/AppliedSkills/Emartapp.git
-cd Emartapp
-git checkout microsvc
+git clone https://github.com/Ike-DevCloudIQ/emartapp.git
+cd emartapp
 ```
 
 ### 2️⃣ Environment Setup
@@ -119,169 +107,217 @@ docker compose ps
 
 ### 3️⃣ Access Application
 - **Frontend**: http://localhost:4200
-- **API Health**: http://localhost:5000/health  
-- **WebAPI**: http://localhost:9000/actuator/health
-- **Database**: MongoDB (27017), MySQL (3306)
+- **Node.js API**: http://localhost:5000
+- **Java Books API**: http://localhost:9000
+- **Nginx Load Balancer**: http://localhost:80
 
 ---
 
 ## 🔧 Development Workflow
 
-### Local Development
+### Local Development Without Docker
 ```bash
-# Development mode with hot reload
-docker compose -f docker-compose.dev.yml up
+# Frontend (Angular)
+cd client
+npm install
+npm start  # Runs on http://localhost:4200
+
+# Node.js API
+cd nodeapi
+npm install
+npm run server  # Runs on http://localhost:5000
+
+# Java API
+cd javaapi
+./mvnw spring-boot:run  # Runs on http://localhost:9000
+```
+
+### Docker Development
+```bash
+# Build and run specific service
+docker compose up --build client
 
 # View logs for specific service
-docker compose logs -f [service-name]
+docker compose logs -f api
 
-# Execute commands in running containers
-docker compose exec api npm run test
-docker compose exec webapi mvn test
-```
-
-### Code Quality & Testing
-```bash
-# Frontend tests
-cd client && npm test
-
-# Backend API tests  
-cd nodeapi && npm test
-
-# Java service tests
-cd javaapi && mvn test
-
-# Integration testing
-docker compose -f docker-compose.test.yml up --abort-on-container-exit
+# Restart specific service
+docker compose restart webapi
 ```
 
 ---
 
-## ☸️ Kubernetes Deployment
+## 🗂️ Project Structure
 
-### Helm Chart Deployment
-```bash
-# Install with Helm
-helm install emart-app ./kkartchart
-
-# Upgrade deployment  
-helm upgrade emart-app ./kkartchart
-
-# Monitor deployment
-kubectl get pods -w
-kubectl get services
 ```
-
-### Kubernetes Resources
-```bash
-# Apply individual manifests
-kubectl apply -f k8s/
-
-# Scale services
-kubectl scale deployment frontend --replicas=3
-kubectl scale deployment api --replicas=2  
-
-# Check service health
-kubectl get pods
-kubectl logs -f deployment/api
-```
-
----
-
-## 🔄 CI/CD Pipeline
-
-### Jenkins Pipeline Features
-- **Multi-branch Pipeline** - Automatic builds on feature branches
-- **Parallel Testing** - Frontend and backend tests run concurrently  
-- **Docker Build & Push** - Automated image building and registry push
-- **Deployment Automation** - Automatic staging/production deployments
-- **Rollback Capability** - One-click rollback to previous versions
-
-### Pipeline Stages
-```
-┌─────────────┐   ┌──────────────┐   ┌─────────────┐   ┌──────────────┐
-│   Source    │──▶│    Build     │──▶│    Test     │──▶│   Deploy     │
-│   Control   │   │   & Package  │   │  & Quality  │   │  & Monitor   │
-└─────────────┘   └──────────────┘   └─────────────┘   └──────────────┘
-      │                   │                 │                  │
-      │                   │                 │                  │
-   Git Push          Docker Build      Unit Tests        K8s Deploy
-   Webhook           Multi-stage       Integration       Health Checks
-                     Optimization      Security Scan     Monitoring
+emartapp/
+├── client/                    # Angular Frontend Application
+│   ├── src/app/              # Angular components and services
+│   │   ├── components/       # UI components (navbar, dashboard, etc.)
+│   │   ├── models/           # TypeScript models
+│   │   ├── services/         # HTTP services and guards
+│   │   └── pipes/            # Custom Angular pipes
+│   ├── Dockerfile            # Frontend container definition
+│   ├── nginx.conf            # Nginx configuration for Angular
+│   └── package.json          # Frontend dependencies
+├── nodeapi/                   # Node.js Backend Service  
+│   ├── models/               # Mongoose database models
+│   │   ├── User.js           # User authentication model
+│   │   ├── Product.js        # Product catalog model
+│   │   ├── Category.js       # Product categories
+│   │   └── Order.js          # Order management
+│   ├── routes/               # API route definitions
+│   │   ├── user.js           # Authentication routes
+│   │   └── shop.js           # Product and order routes
+│   ├── validation/           # Input validation logic
+│   ├── config/               # Database configuration
+│   ├── Dockerfile            # API container definition
+│   └── server.js             # Express server entry point
+├── javaapi/                  # Java Spring Boot Service
+│   ├── src/main/java/        # Java application source
+│   │   └── com/springwork/bookwork/
+│   │       ├── controller/   # REST controllers
+│   │       ├── model/        # JPA entities
+│   │       └── repository/   # Data access layer
+│   ├── pom.xml               # Maven dependencies  
+│   └── Dockerfile            # Java API container definition
+├── kkartchart/               # Kubernetes Helm Charts
+│   ├── charts/               # Sub-charts for services
+│   │   ├── frontend/         # Frontend deployment
+│   │   ├── backend/          # Backend services
+│   │   └── database/         # Database deployments
+│   └── templates/            # Kubernetes manifests
+├── nginx/                    # Nginx Configuration Files
+│   ├── default.conf          # Main nginx configuration
+│   └── apigateway/           # API gateway setup
+├── docker-compose.yaml       # Local orchestration
+├── Jenkinsfile              # CI/CD pipeline definition
+└── README.md                # Project documentation
 ```
 
 ---
 
-## 📊 Monitoring & Observability
+## 🔄 Features Implemented
 
-### Application Monitoring
-- **Health Check Endpoints** - Service availability monitoring
-- **Container Metrics** - Resource utilization tracking  
-- **Database Connection Pooling** - Connection management
-- **API Response Time** - Performance monitoring
+### **User Management**
+- ✅ User registration with email validation
+- ✅ Secure login with JWT authentication
+- ✅ Password encryption using bcrypt
+- ✅ Admin role management
+- ✅ Email notifications (registration/login alerts)
 
-### Logging Strategy
-```bash
-# Centralized logging
-docker compose logs --follow
+### **Product Management**
+- ✅ Product catalog display
+- ✅ Category-based product organization
+- ✅ Product search and filtering
+- ✅ Shopping cart functionality
+- ✅ Product image management
 
-# Service-specific logs  
-docker logs emartapp-api-1 --follow
-docker logs emartapp-webapi-1 --follow
+### **Order Management**
+- ✅ Order creation and processing
+- ✅ Order history tracking
+- ✅ Order status management
 
-# Export logs for analysis
-docker compose logs > application.log
+### **Books Module (Java API)**
+- ✅ Books inventory management
+- ✅ Books CRUD operations
+- ✅ JPA/Hibernate integration
+- ✅ MySQL database integration
+
+### **Infrastructure**
+- ✅ Full Docker containerization
+- ✅ Multi-service orchestration with Docker Compose
+- ✅ Nginx load balancing and reverse proxy
+- ✅ Jenkins CI/CD pipeline setup
+- ✅ Kubernetes deployment templates (Helm charts)
+
+---
+
+## 🔒 Security Features
+
+### **Authentication & Authorization**
+- JWT-based stateless authentication
+- Role-based access control (User/Admin)
+- Password hashing with bcrypt salt
+- Protected API routes with middleware
+
+### **Container Security**
+- Multi-stage Docker builds for minimal attack surface
+- Non-root user execution in containers
+- Environment-based configuration
+- Network isolation between services
+
+### **Data Security**
+- Input validation and sanitization
+- SQL injection prevention (JPA/Hibernate)
+- NoSQL injection prevention (Mongoose)
+- CORS configuration for API security
+
+---
+
+## 🚀 API Endpoints
+
+### **User API (Node.js - Port 5000)**
+```
+POST /user/register    # User registration
+POST /user/login       # User authentication
+GET  /shop/products    # Get all products
+POST /shop/categories  # Create category
+POST /shop/products    # Create product
+POST /shop/orders      # Create order
+```
+
+### **Books API (Java Spring Boot - Port 9000)**
+```
+GET    /books          # Get all books
+POST   /books          # Create new book
+GET    /books/{id}     # Get book by ID
+PUT    /books/{id}     # Update book
+DELETE /books/{id}     # Delete book
 ```
 
 ---
 
-## 🔒 Security Implementation
+## 🔧 Configuration
 
-### Container Security
-- **Multi-stage Docker builds** - Minimal attack surface
-- **Non-root user execution** - Principle of least privilege
-- **Secrets management** - Environment-based configuration
-- **Network isolation** - Service-to-service communication controls
+### **Database Configuration**
+- **MongoDB**: Database `epoc`, Collection for users/products
+- **MySQL**: Database `books`, Table for books inventory
+- **Connection**: Services connect via Docker network
 
-### Application Security  
-- **JWT Authentication** - Stateless session management
-- **Password Encryption** - bcrypt hashing with salt
-- **Input Validation** - Request sanitization and validation
-- **Rate Limiting** - API abuse prevention
+### **Environment Variables**
+```env
+# MongoDB
+MONGO_INITDB_DATABASE=epoc
 
----
+# MySQL  
+MYSQL_ROOT_PASSWORD=emartdbpass
+MYSQL_DATABASE=books
 
-## 🚀 DevOps Best Practices Implemented
-
-### Infrastructure as Code
-- ✅ Declarative container definitions (Docker Compose)
-- ✅ Kubernetes manifests for production deployment  
-- ✅ Helm charts for package management
-- ✅ Version-controlled infrastructure
-
-### Continuous Integration/Deployment
-- ✅ Automated build pipeline (Jenkins)
-- ✅ Multi-environment deployment strategy
-- ✅ Automated testing integration
-- ✅ Container image versioning and registry management
-
-### Monitoring & Reliability
-- ✅ Health check endpoints for all services
-- ✅ Graceful shutdown handling
-- ✅ Database connection resilience  
-- ✅ Service dependency management
-
-### Security & Compliance
-- ✅ Container security scanning
-- ✅ Secrets management best practices
-- ✅ Network segmentation
-- ✅ Authentication and authorization
+# JWT
+JWT_SECRET=your_jwt_secret_key
+```
 
 ---
 
-## 🐛 Troubleshooting Guide
+## 📊 Performance & Monitoring
 
-### Common Issues
+### **Container Metrics**
+- Frontend: ~63MB compressed image
+- Node.js API: ~355MB with dependencies  
+- Java API: ~444MB with JRE
+- Databases: Standard official images
+
+### **Health Checks**
+- Application startup monitoring
+- Database connection verification
+- Service dependency management
+- Container restart policies configured
+
+---
+
+## 🐛 Troubleshooting
+
+### **Common Issues**
 ```bash
 # Service not starting
 docker compose ps                    # Check service status
@@ -300,111 +336,52 @@ docker system df                    # Check Docker disk usage
 docker system prune -a             # Clean up unused resources
 ```
 
-### Performance Optimization
+### **Development Tips**
 ```bash
-# Monitor resource usage
-docker stats
+# Hot reload development
+docker compose up --build [service]
 
-# Optimize images  
-docker images --filter dangling=true
-docker image prune
+# Database data persistence
+# MongoDB data: Docker volume managed
+# MySQL data: Docker volume managed
 
-# Database optimization
-# MongoDB: Check collection indexes
-# MySQL: Optimize query performance
+# Clear application data
+docker compose down -v             # Removes volumes and data
 ```
-
----
-
-## 📈 Performance Metrics
-
-| Metric | Target | Current |
-|--------|--------|---------|
-| Application Startup | < 30s | ~25s |
-| API Response Time | < 200ms | ~150ms |  
-| Database Query Time | < 100ms | ~80ms |
-| Container Resource Usage | < 2GB | ~1.5GB |
-| Build Time (CI/CD) | < 10min | ~8min |
 
 ---
 
 ## 🤝 Contributing
 
-### Development Setup
+### **Development Setup**
 1. Fork the repository
-2. Create feature branch: `git checkout -b feature/amazing-feature`
-3. Commit changes: `git commit -m 'Add amazing feature'`  
-4. Push to branch: `git push origin feature/amazing-feature`
-5. Open Pull Request
+2. Create feature branch: `git checkout -b feature/new-feature`
+3. Make changes and test locally
+4. Commit changes: `git commit -m 'Add new feature'`  
+5. Push to branch: `git push origin feature/new-feature`
+6. Open Pull Request
 
-### Code Standards
-- Follow conventional commit messages
-- Maintain test coverage > 80%
-- Update documentation for new features
-- Security scan all dependencies
-
----
-
-## 📄 Project Structure
-
-```
-Emartapp/
-├── client/                 # Angular frontend application
-│   ├── src/app/           # Angular components and services
-│   ├── Dockerfile         # Frontend container definition
-│   └── nginx.conf         # Nginx configuration
-├── nodeapi/               # Node.js backend service  
-│   ├── models/            # Database models (MongoDB)
-│   ├── routes/            # API route definitions
-│   ├── validation/        # Input validation logic
-│   └── Dockerfile         # API container definition
-├── javaapi/               # Java Spring Boot service
-│   ├── src/main/java/     # Java application source
-│   ├── pom.xml            # Maven dependencies  
-│   └── Dockerfile         # WebAPI container definition
-├── kkartchart/            # Kubernetes Helm charts
-│   ├── charts/            # Sub-charts for services
-│   └── templates/         # Kubernetes manifests
-├── nginx/                 # Nginx configuration files
-├── docker-compose.yaml    # Local development orchestration
-├── Jenkinsfile           # CI/CD pipeline definition
-└── README.md             # Project documentation
-```
+### **Code Standards**
+- Follow Angular style guide for frontend
+- Use ESLint for Node.js code formatting
+- Follow Java naming conventions for Spring Boot
+- Write meaningful commit messages
+- Add comments for complex business logic
 
 ---
 
-## 🏆 Technical Achievements
+## 📄 License
 
-### DevOps Engineering Excellence
-- **Microservices Decomposition**: Successfully broke down monolithic architecture into 6 loosely-coupled services
-- **Container Orchestration**: Implemented Docker multi-stage builds reducing image size by 60%  
-- **Infrastructure Automation**: Created comprehensive Kubernetes deployment with 99.9% uptime
-- **CI/CD Pipeline**: Achieved automated deployment with 8-minute build times
-- **Database Management**: Designed polyglot persistence with MongoDB and MySQL optimization
-
-### Performance & Scalability
-- **Horizontal Scaling**: Services designed for elastic scaling on Kubernetes
-- **Load Balancing**: Nginx-based traffic distribution and health checks
-- **Caching Strategy**: Implemented application-level caching for improved response times
-- **Database Optimization**: Query optimization resulting in 40% faster data retrieval
+This project is licensed under the ISC License - see the [LICENSE](LICENSE) file for details.
 
 ---
 
-## 📞 Contact & Portfolio
+## 📞 Technical Contact
 
-**Project Author**: Senior DevOps Engineer  
-**GitHub**: [AppliedSkills/Emartapp](https://github.com/AppliedSkills/Emartapp)  
-**LinkedIn**: [Connect for DevOps opportunities]
+**Project Repository**: [https://github.com/Ike-DevCloudIQ/emartapp](https://github.com/Ike-DevCloudIQ/emartapp)
 
-### Skills Demonstrated
-`Microservices` `Docker` `Kubernetes` `Jenkins` `CI/CD` `MongoDB` `MySQL` `Node.js` `Java Spring Boot` `Angular` `Nginx` `Helm` `Git` `Security` `Performance Optimization`
+**Technologies Demonstrated**: Microservices Architecture, Docker Containerization, Angular SPA Development, RESTful API Design, Database Integration, CI/CD Pipeline Setup
 
 ---
 
-## 📜 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
----
-
-*This project demonstrates enterprise-level DevOps practices and microservices architecture suitable for production environments. Built with ❤️ for scalability, reliability, and maintainability.*
+*Built with ❤️ demonstrating modern microservices architecture and DevOps practices for scalable e-commerce applications.*
